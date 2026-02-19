@@ -1,0 +1,35 @@
+---
+# Jekyll front matter so this file is processed and copied to _site
+layout: null
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirecting to People Track…</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var appUrl = 'peopletracki://linkedin-oauth';
+      var hasParams = false;
+      ['code', 'state', 'error', 'error_description'].forEach(function (key) {
+        var val = params.get(key);
+        if (val != null && val !== '') {
+          appUrl += (hasParams ? '&' : '?') + key + '=' + encodeURIComponent(val);
+          hasParams = true;
+        }
+      });
+      if (hasParams) {
+        window.location.replace(appUrl);
+      } else {
+        document.body.innerHTML = '<p>No OAuth parameters received. Close this page and try signing in again from the app.</p>';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to app…</p>
+</body>
+</html>

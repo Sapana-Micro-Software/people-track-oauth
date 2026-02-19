@@ -1,0 +1,9 @@
+# Jekyll config for People Track OAuth redirect (GitHub Pages)
+title: People Track OAuth Redirect
+description: LinkedIn OAuth redirect bridge for People Track app
+baseurl: ""
+url: ""
+
+# Minimal build; we only need static HTML
+markdown: kramdown
+highlighter: rouge
